@@ -1,0 +1,63 @@
+
+# Library Management System
+
+books = []
+
+while True:
+    print("\n===== LIBRARY MANAGEMENT =====")
+    print("1. Add Book")
+    print("2. View Books")
+    print("3. Search Book")
+    print("4. Borrow Book")
+    print("5. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        book = input("Enter book name: ")
+        books.append({"name": book, "available": True})
+        print("Book added successfully!")
+
+    elif choice == "2":
+        print("\nAvailable Books:")
+        if not books:
+            print("No books in library.")
+        else:
+            for book in books:
+                status = "Available" if book["available"] else "Borrowed"
+                print(book["name"], "-", status)
+
+    elif choice == "3":
+        search = input("Enter book name to search: ")
+        found = False
+
+        for book in books:
+            if book["name"].lower() == search.lower():
+                print("Book found:", book["name"])
+                found = True
+
+        if not found:
+            print("Book not found!")
+
+    elif choice == "4":
+        borrow = input("Enter book name to borrow: ")
+        found = False
+
+        for book in books:
+            if book["name"].lower() == borrow.lower():
+                found = True
+                if book["available"]:
+                    book["available"] = False
+                    print("Book borrowed successfully!")
+                else:
+                    print("Book is already borrowed.")
+
+        if not found:
+            print("Book not found!")
+
+    elif choice == "5":
+        print("Thank you for using the library system!")
+        break
+
+    else:
+        print("Invalid choice! Try again.")
