@@ -1,0 +1,80 @@
+
+# Employee Management System
+
+employees = []
+
+while True:
+    print("\n===== EMPLOYEE MANAGEMENT SYSTEM =====")
+    print("1. Add Employee")
+    print("2. View Employees")
+    print("3. Search Employee")
+    print("4. Calculate Salary")
+    print("5. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        emp_id = input("Enter Employee ID: ")
+        name = input("Enter Employee Name: ")
+        age = int(input("Enter Employee Age: "))
+        salary = float(input("Enter Basic Salary: "))
+
+        employee = {
+            "id": emp_id,
+            "name": name,
+            "age": age,
+            "salary": salary
+        }
+
+        employees.append(employee)
+        print("Employee added successfully!")
+
+    elif choice == "2":
+        print("\nEmployee Details:")
+
+        if not employees:
+            print("No employee records found.")
+
+        for emp in employees:
+            print("\nID:", emp["id"])
+            print("Name:", emp["name"])
+            print("Age:", emp["age"])
+            print("Salary:", emp["salary"])
+
+    elif choice == "3":
+        search_id = input("Enter Employee ID: ")
+        found = False
+
+        for emp in employees:
+            if emp["id"] == search_id:
+                print("Employee Found!")
+                print("Name:", emp["name"])
+                print("Salary:", emp["salary"])
+                found = True
+
+        if not found:
+            print("Employee not found!")
+
+    elif choice == "4":
+        emp_id = input("Enter Employee ID: ")
+        found = False
+
+        for emp in employees:
+            if emp["id"] == emp_id:
+                bonus = emp["salary"] * 0.10
+                total_salary = emp["salary"] + bonus
+
+                print("Basic Salary:", emp["salary"])
+                print("Bonus:", bonus)
+                print("Total Salary:", total_salary)
+                found = True
+
+        if not found:
+            print("Employee not found!")
+
+    elif choice == "5":
+        print("Thank you!")
+        break
+
+    else:
+        print("Invalid choice!")
